@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Links | Daily Neon Word Quest</title>
+  <meta name="description" content="A colorful daily word puzzle game where players connect glowing letters, unlock hidden paths, earn XP, and climb the leaderboard.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="game-header">
+    <a class="brand" href="#home" aria-label="Word Links home">
+      <span class="brand-mark">WL</span>
+      <span>
+        <strong>Word Links</strong>
+        <small>Daily Neon Quest</small>
+      </span>
+    </a>
+    <nav class="header-tabs" aria-label="Game views">
+      <button class="tab-button active" type="button" data-view="daily">Daily</button>
+      <button class="tab-button" type="button" data-view="weekly">Weekly</button>
+      <button class="tab-button" type="button" data-view="archive">Archive</button>
+      <button class="tab-button" type="button" data-view="trophies">Trophies</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" type="button" id="soundToggle" aria-label="Toggle sound" title="Sound">♪</button>
+      <button class="icon-button" type="button" id="themeButton" aria-label="Change theme" title="Theme">✦</button>
+    </div>
+  </header>
+
+  <main id="home" class="game-shell">
+    <section class="hero-panel" aria-label="Player dashboard">
+      <div class="mascot-wrap" aria-hidden="true">
+        <div class="mascot">
+          <span class="mascot-eye left"></span>
+          <span class="mascot-eye right"></span>
+          <span class="mascot-mouth"></span>
+        </div>
+        <div class="mascot-shadow"></div>
+      </div>
+
+      <div class="daily-card">
+        <p class="kicker">Today&apos;s Portal</p>
+        <h1>Word Links</h1>
+        <p class="hero-copy">Trace glowing letter paths, discover chained words, and unlock hidden islands in the daily puzzle map.</p>
+        <div class="reward-strip">
+          <span id="dailyReward">Daily reward ready</span>
+          <button type="button" id="claimReward">Claim</button>
+        </div>
+      </div>
+
+      <div class="stat-grid" aria-label="Player statistics">
+        <article>
+          <small>Streak</small>
+          <strong id="streakCount">0</strong>
+          <span>days</span>
+        </article>
+        <article>
+          <small>Level</small>
+          <strong id="levelCount">1</strong>
+          <span id="xpLabel">0 XP</span>
+        </article>
+        <article>
+          <small>Score</small>
+          <strong id="scoreCount">0</strong>
+          <span id="comboLabel">x1 combo</span>
+        </article>
+        <article>
+          <small>Hints</small>
+          <strong id="hintCount">3</strong>
+          <span>charges</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="play-layout view active" id="dailyView" data-view-panel="daily">
+      <aside class="side-panel quest-panel">
+        <div class="panel-head">
+          <p class="kicker">Daily Challenge</p>
+          <h2 id="puzzleTitle">Crystal Grove</h2>
+        </div>
+        <div class="progress-card">
+          <div class="progress-top">
+            <span>Portal Power</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="meter"><span id="progressBar"></span></div>
+        </div>
+        <div class="word-slots" id="wordSlots" aria-label="Hidden word list"></div>
+        <div class="hint-row" aria-label="Hint controls">
+          <button type="button" data-hint="letter">Letter</button>
+          <button type="button" data-hint="category">Category</button>
+          <button type="button" data-hint="path">Path</button>
+        </div>
+      </aside>
+
+      <section class="board-panel" aria-label="Letter network game board">
+        <div class="board-toolbar">
+          <div>
+            <p class="kicker">Connect The Glow</p>
+            <strong id="currentWord">Choose a starting letter</strong>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="clearPath">Clear</button>
+            <button type="button" id="submitWord">Link</button>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <svg id="linkSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="letter-board" id="letterBoard"></div>
+          <div class="unlock-flash" id="unlockFlash">New paths unlocked!</div>
+        </div>
+      </section>
+
+      <aside class="side-panel leaderboard-panel">
+        <div class="panel-head">
+          <p class="kicker">Daily Leaderboard</p>
+          <h2>Top Linkers</h2>
+        </div>
+        <ol class="leaderboard" id="leaderboard"></ol>
+        <div class="stats-dashboard">
+          <article>
+            <span>Best Daily</span>
+            <strong id="bestScore">0</strong>
+          </article>
+          <article>
+            <span>Words Found</span>
+            <strong id="totalWords">0</strong>
+          </article>
+          <article>
+            <span>Trophies</span>
+            <strong id="trophyTotal">0</strong>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <section class="view weekly-view" id="weeklyView" data-view-panel="weekly">
+      <div class="section-head">
+        <p class="kicker">Weekly Challenge Mode</p>
+        <h2>Seven Realms, One Chain</h2>
+        <p>Complete daily portals to charge the weekly crystal. Your local progress unlocks bigger rewards each week.</p>
+      </div>
+      <div class="weekly-grid" id="weeklyGrid"></div>
+    </section>
+
+    <section class="view archive-view" id="archiveView" data-view-panel="archive">
+      <div class="section-head">
+        <p class="kicker">Puzzle Archive</p>
+        <h2>Return To Old Portals</h2>
+        <p>Practice past realms, revisit completed maps, and keep earning XP from archived challenges.</p>
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
+    <section class="view trophies-view" id="trophiesView" data-view-panel="trophies">
+      <div class="section-head">
+        <p class="kicker">Achievement Collection</p>
+        <h2>Badge Vault</h2>
+        <p>Collect trophies for streaks, combos, speed, perfect clears, hints, and puzzle exploration.</p>
+      </div>
+      <div class="theme-row" id="themeRow" aria-label="Unlockable themes"></div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+  </main>
+
+  <div class="achievement-pop" id="achievementPop" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
